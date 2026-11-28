@@ -3376,10 +3376,10 @@
       {
         "id": "mvwc5u7bdbe7lp",
         "numero": 2,
-        "valor": 147.96,
+        "valor": 149.46,
         "vencimento": "2026-11-30",
         "link": "",
-        "status": "em_aberto",
+        "status": "pago",
         "comprovante": null
       }
     ]
