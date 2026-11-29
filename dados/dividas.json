@@ -3421,7 +3421,7 @@
         "valor": 40,
         "vencimento": "2026-11-30",
         "link": "https://registro.br/r/DF8ABBB232179272966",
-        "status": "em_aberto",
+        "status": "pago",
         "comprovante": {
           "id": "mx1z6khoti3vmo",
           "nome": "Comprovante_29-11-2026_120830.png.webp",
