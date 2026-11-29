@@ -283,8 +283,15 @@
         "valor": 332.11,
         "vencimento": "2026-11-30",
         "link": "https://cobranca-siatu.pbh.gov.br/cobranca/guia?idGuia=8658B007660542B84C95FF6337DFC9F3",
-        "status": "em_aberto",
-        "comprovante": null
+        "status": "pago",
+        "comprovante": {
+          "id": "mx1zdrzwkpzvtm",
+          "nome": "Comprovante_29-11-2026_121441.png.png",
+          "nomeArquivo": "Prefeitura_de_BH_2026-11-30.png",
+          "tipo": "image/png",
+          "ext": "png",
+          "enviado": true
+        }
       },
       {
         "id": "mu8j480rjaqrii",
