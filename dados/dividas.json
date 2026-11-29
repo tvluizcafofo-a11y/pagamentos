@@ -3415,7 +3415,14 @@
         "vencimento": "2026-11-30",
         "link": "https://registro.br/r/DF8ABBB232179272966",
         "status": "em_aberto",
-        "comprovante": null
+        "comprovante": {
+          "id": "mx1z6khoti3vmo",
+          "nome": "Comprovante_29-11-2026_120830.png.webp",
+          "nomeArquivo": "Registrobr_2026-11-30.webp",
+          "tipo": "image/webp",
+          "ext": "webp",
+          "enviado": true
+        }
       },
       {
         "id": "mvwsr4dgtajar5",
