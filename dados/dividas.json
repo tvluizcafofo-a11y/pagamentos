@@ -986,7 +986,14 @@
         "vencimento": "2026-11-30",
         "link": "00020101021126420014br.gov.bcb.pix0120Luizmart33@gmail.com520400005303986540570.005802BR5921LUIZ MARTINS DE SOUZA6014BELO HORIZONTE62070503***6304D3B7",
         "status": "em_aberto",
-        "comprovante": null
+        "comprovante": {
+          "id": "mx1yzum85oe03u",
+          "nome": "Comprovante_29-11-2026_120351.png.webp",
+          "nomeArquivo": "Sicoob_2026-11-30.webp",
+          "tipo": "image/webp",
+          "ext": "webp",
+          "enviado": true
+        }
       },
       {
         "id": "mu9nux3tx4tzmu",
