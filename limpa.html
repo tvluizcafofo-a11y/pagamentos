@@ -111,9 +111,14 @@
 <main>
   <div class="warn">
     <b>⚠️ Atenção:</b> Esta ferramenta remove comprovantes do <code>localStorage</code> do navegador.
-    A remoção é <b>permanente</b>. Antes de excluir em lote, use <b>⬇ Baixar selecionados</b> para guardar
+    A remoção é <b>permanente</b>. Antes de excluir em lote, use <b>⬇ Baixar para /backup</b> para guardar
     uma cópia. Se o GitHub estiver configurado no app principal, os arquivos na nuvem <b>não</b> são removidos aqui.
     Rode esta página no <b>mesmo navegador e mesma origem</b> do app principal (o localStorage é por origem).
+    <br><br>
+    <b>📁 Pasta de destino dos downloads:</b> ao clicar em "Baixar", o app pede uma pasta
+    (uma vez por sessão) e grava os arquivos dentro de uma subpasta chamada <code>backup</code>,
+    criada automaticamente se não existir. Se o navegador não suportar (Firefox/Safari), 
+    os arquivos vão para a pasta padrão de downloads.
   </div>
 
   <div class="toolbar">
@@ -142,7 +147,7 @@
   <div class="bulk">
     <button id="selectAll">☑ Selecionar visíveis</button>
     <button id="selectNone">✕ Limpar seleção</button>
-    <button id="downloadSelected">⬇ Baixar selecionados</button>
+    <button id="downloadSelected">⬇ Baixar para /backup</button>
     <button id="deleteSelected" class="danger" disabled>🗑 Excluir selecionados</button>
     <span class="spacer"></span>
     <span class="sel-info" id="selInfo"></span>
@@ -530,11 +535,11 @@
     `;
 
     actions.innerHTML = `
-      <button id="mDownload" style="background:#2563eb;color:#fff;">⬇ Baixar</button>
+      <button id="mDownload" style="background:#2563eb;color:#fff;">⬇ Baixar para "backup"</button>
       <button id="mDelete" style="background:#fee2e2;color:#b91c1c;">🗑 Excluir</button>
       <button id="mClose" style="background:#f1f5f9;color:#334155;">Fechar</button>
     `;
-    document.getElementById('mDownload').onclick = () => downloadItem(item);
+    document.getElementById('mDownload').onclick = () => downloadToBackupFolder([item]);
     document.getElementById('mDelete').onclick = () => {
       if (confirm(`Excluir "${item.filename}"?\n\nEsta ação é permanente.`)) {
         deleteItems([item.key]);
@@ -545,21 +550,146 @@
     modal.hidden = false;
   };
 
-  // ---------- download ----------
-  const downloadItem = (item) => {
-    const a = document.createElement('a');
-    a.href = item.dataUrl;
-    a.download = item.filename || item.id;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
+  // ---------- download (pasta "backup") ----------
+  let backupDirHandle = null;
+
+  const sanitizeFilename = (name) =>
+    String(name || 'comprovante').replace(/[\\/:*?"<>|]/g, '_').trim() || 'comprovante';
+
+  const dataUrlToBlob = (dataUrl) => {
+    try {
+      const idx = dataUrl.indexOf(',');
+      if (idx < 0) return null;
+      const header = dataUrl.slice(0, idx);
+      const content = dataUrl.slice(idx + 1);
+      const mimeMatch = header.match(/data:([^;]+)/);
+      const mime = mimeMatch ? mimeMatch[1] : 'application/octet-stream';
+      const isBase64 = /;base64/i.test(header);
+      if (isBase64) {
+        const bin = atob(content);
+        const len = bin.length;
+        const bytes = new Uint8Array(len);
+        for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+        return new Blob([bytes], { type: mime });
+      }
+      return new Blob([decodeURIComponent(content)], { type: mime });
+    } catch (e) {
+      console.warn('dataUrlToBlob falhou', e);
+      return null;
+    }
+  };
+
+  // Retorna: dirHandle | 'cancelled' | null (API indisponível)
+  const getBackupDir = async () => {
+    if (backupDirHandle) {
+      try {
+        const perm = await backupDirHandle.queryPermission({ mode: 'readwrite' });
+        if (perm === 'granted') return backupDirHandle;
+        const req = await backupDirHandle.requestPermission({ mode: 'readwrite' });
+        if (req === 'granted') return backupDirHandle;
+        backupDirHandle = null;
+      } catch (e) {
+        backupDirHandle = null;
+      }
+    }
+
+    if (!window.showDirectoryPicker) return null;
+
+    try {
+      const parentHandle = await window.showDirectoryPicker({
+        mode: 'readwrite',
+        id: 'comprovantes-backup-parent',
+        startIn: 'downloads'
+      });
+      backupDirHandle = await parentHandle.getDirectoryHandle('backup', { create: true });
+      return backupDirHandle;
+    } catch (e) {
+      if (e.name === 'AbortError') return 'cancelled';
+      console.error('showDirectoryPicker:', e);
+      return null;
+    }
+  };
+
+  const findUniqueName = async (dirHandle, filename) => {
+    let name = sanitizeFilename(filename);
+    let attempt = 0;
+    while (attempt <= 50) {
+      try {
+        await dirHandle.getFileHandle(name); // lança se não existir
+        const dot = name.lastIndexOf('.');
+        const base = dot > 0 ? name.slice(0, dot) : name;
+        const ext = dot > 0 ? name.slice(dot) : '';
+        attempt++;
+        name = `${base}_${attempt}${ext}`;
+      } catch (e) {
+        return name;
+      }
+    }
+    return name;
+  };
+
+  const saveBlobToDir = async (dirHandle, filename, blob) => {
+    const name = await findUniqueName(dirHandle, filename);
+    const fileHandle = await dirHandle.getFileHandle(name, { create: true });
+    const writable = await fileHandle.createWritable();
+    await writable.write(blob);
+    await writable.close();
+    return name;
+  };
+
+  const legacyDownload = (list) => {
+    list.forEach((item, idx) => setTimeout(() => {
+      const a = document.createElement('a');
+      a.href = item.dataUrl;
+      a.download = sanitizeFilename(item.filename || item.id);
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }, idx * 250));
+    alert(
+      `${list.length} download(s) iniciado(s).\n\n` +
+      `⚠️ Seu navegador não permite escolher pasta automaticamente ` +
+      `(ou a permissão foi negada).\n` +
+      `Os arquivos foram para a pasta padrão de downloads — ` +
+      `mova-os manualmente para "backup".`
+    );
+  };
+
+  const downloadToBackupFolder = async (list) => {
+    if (!list || list.length === 0) return;
+
+    const dir = await getBackupDir();
+    if (dir === 'cancelled') return;
+
+    if (dir) {
+      let ok = 0;
+      const failed = [];
+      for (const item of list) {
+        try {
+          const blob = dataUrlToBlob(item.dataUrl);
+          if (!blob) throw new Error('Conversão falhou');
+          await saveBlobToDir(dir, item.filename || item.id, blob);
+          ok++;
+        } catch (e) {
+          console.error('Falha salvando', item.filename, e);
+          failed.push(item.filename || item.id);
+        }
+      }
+      let msg = `✅ ${ok} de ${list.length} arquivo(s) salvo(s) em "${dir.name}".`;
+      if (failed.length) {
+        msg += `\n\n⚠️ Falhas (${failed.length}):\n· ` + failed.slice(0, 5).join('\n· ')
+             + (failed.length > 5 ? `\n· ... e mais ${failed.length - 5}` : '');
+      }
+      alert(msg);
+      return;
+    }
+
+    legacyDownload(list);
   };
 
   const downloadSelected = () => {
     const chosen = items.filter(i => selected.has(i.key));
-    if (chosen.length === 0) return;
-    chosen.forEach((item, idx) => setTimeout(() => downloadItem(item), idx * 300));
-    alert(`${chosen.length} download(s) iniciado(s).`);
+    downloadToBackupFolder(chosen);
   };
 
   // ---------- delete ----------
@@ -635,7 +765,7 @@
       `Espaço liberado: ${fmtSize(total)}\n\n` +
       `Arquivos:\n${preview}${more}\n\n` +
       `Esta ação é PERMANENTE.\n` +
-      `Dica: use "⬇ Baixar selecionados" antes para guardar cópia.`
+      `Dica: use "⬇ Baixar para /backup" antes para guardar cópia.`
     );
     if (ok) deleteItems(chosen.map(i => i.key));
   };
@@ -687,7 +817,7 @@
     } else if (action === 'preview') {
       openPreview(item);
     } else if (action === 'download') {
-      downloadItem(item);
+      downloadToBackupFolder([item]);
     } else if (action === 'delete') {
       if (confirm(`Excluir "${item.filename}"?\n\nEsta ação é permanente.`)) {
         deleteItems([item.key]);
