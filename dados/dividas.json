@@ -3968,8 +3968,16 @@
         "valor": 108.29,
         "vencimento": "2026-11-30",
         "link": "",
-        "status": "em_aberto",
-        "comprovante": null
+        "status": "pago",
+        "comprovante": {
+          "id": "mx3mhazsy0sq5q",
+          "nome": "Comprovante_30-11-2026_154452.png.png",
+          "nomeArquivo": "Copasa_2026-11-30.png",
+          "tipo": "image/png",
+          "ext": "png",
+          "enviado": true
+        },
+        "descricaoOverride": "Água Cisplatina. Total conta R$ 324,79"
       },
       {
         "id": "mx3mep3labbqa4",
