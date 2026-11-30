@@ -3944,5 +3944,132 @@
         "descricaoOverride": "IPTU 2026 CISPLATINA - IC - 257045 022 0010"
       }
     ]
+  },
+  {
+    "id": "mx3mep3m51k96y",
+    "credor": "Copasa",
+    "descricao": "Água Cisplatina",
+    "valorTotal": 0,
+    "valorParcela": 108.29,
+    "modo": "parcelas",
+    "periodicidade": "mensal",
+    "diaEspecifico": "",
+    "continuada": false,
+    "ancora": "2026-11-30",
+    "qtdParcelas": 12,
+    "primeiroVencimento": "2026-11-30",
+    "ultimoVencimento": "2027-10-30",
+    "criadoEm": "2026-11-30T18:47:42.994Z",
+    "aberto": false,
+    "parcelas": [
+      {
+        "id": "mx3mep3lcyn0c0",
+        "numero": 1,
+        "valor": 108.29,
+        "vencimento": "2026-11-30",
+        "link": "",
+        "status": "em_aberto",
+        "comprovante": null
+      },
+      {
+        "id": "mx3mep3labbqa4",
+        "numero": 2,
+        "valor": 108.29,
+        "vencimento": "2026-12-30",
+        "link": "",
+        "status": "em_aberto",
+        "comprovante": null
+      },
+      {
+        "id": "mx3mep3l3qn7lj",
+        "numero": 3,
+        "valor": 108.29,
+        "vencimento": "2027-01-30",
+        "link": "",
+        "status": "em_aberto",
+        "comprovante": null
+      },
+      {
+        "id": "mx3mep3lbx8kyc",
+        "numero": 4,
+        "valor": 108.29,
+        "vencimento": "2027-02-28",
+        "link": "",
+        "status": "em_aberto",
+        "comprovante": null
+      },
+      {
+        "id": "mx3mep3l303sz1",
+        "numero": 5,
+        "valor": 108.29,
+        "vencimento": "2027-03-30",
+        "link": "",
+        "status": "em_aberto",
+        "comprovante": null
+      },
+      {
+        "id": "mx3mep3lds09gk",
+        "numero": 6,
+        "valor": 108.29,
+        "vencimento": "2027-04-30",
+        "link": "",
+        "status": "em_aberto",
+        "comprovante": null
+      },
+      {
+        "id": "mx3mep3ljy9l1i",
+        "numero": 7,
+        "valor": 108.29,
+        "vencimento": "2027-05-30",
+        "link": "",
+        "status": "em_aberto",
+        "comprovante": null
+      },
+      {
+        "id": "mx3mep3l0dxo1c",
+        "numero": 8,
+        "valor": 108.29,
+        "vencimento": "2027-06-30",
+        "link": "",
+        "status": "em_aberto",
+        "comprovante": null
+      },
+      {
+        "id": "mx3mep3lv6sqda",
+        "numero": 9,
+        "valor": 108.29,
+        "vencimento": "2027-07-30",
+        "link": "",
+        "status": "em_aberto",
+        "comprovante": null
+      },
+      {
+        "id": "mx3mep3ms4ffre",
+        "numero": 10,
+        "valor": 108.29,
+        "vencimento": "2027-08-30",
+        "link": "",
+        "status": "em_aberto",
+        "comprovante": null
+      },
+      {
+        "id": "mx3mep3mp6nl5p",
+        "numero": 11,
+        "valor": 108.29,
+        "vencimento": "2027-09-30",
+        "link": "",
+        "status": "em_aberto",
+        "comprovante": null
+      },
+      {
+        "id": "mx3mep3m82ixvk",
+        "numero": 12,
+        "valor": 108.29,
+        "vencimento": "2027-10-30",
+        "link": "",
+        "status": "em_aberto",
+        "comprovante": null
+      }
+    ]
   }
 ]
