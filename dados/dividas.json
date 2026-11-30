@@ -3923,7 +3923,14 @@
         "vencimento": "2026-11-30",
         "link": "https://cobranca-siatu.pbh.gov.br/cobranca/guia?idGuia=F908DE0A8692D9C0B8B3D038F7DD735B",
         "status": "pago",
-        "comprovante": null,
+        "comprovante": {
+          "id": "mx3lfiilngmc68",
+          "nome": "Comprovante_30-11-2026_151518.png.png",
+          "nomeArquivo": "Prefeitura_de_BH_2026-11-30_1.png",
+          "tipo": "image/png",
+          "ext": "png",
+          "enviado": true
+        },
         "descricaoOverride": "IPTU 2026 CISPLATINA - IC - 257045 022 0010"
       },
       {
