@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gerenciador de Comprovantes</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #eef2f7; margin: 0; color: #0f172a; line-height: 1.5; }
+
+  header { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: white; padding: 14px 16px; position: sticky; top: 0; z-index: 10; box-shadow: 0 4px 12px rgba(0,0,0,0.15); border-bottom: 3px solid #f97316; }
+  header .row { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  header h1 { margin: 0; font-size: 1.15rem; font-weight: 900; }
+  header p { margin: 2px 0 0; font-size: 0.78rem; opacity: 0.9; }
+  .refresh { padding: 9px 16px; border-radius: 10px; border: 2px solid rgba(255,255,255,0.4); background: rgba(255,255,255,0.2); color: white; font-weight: 800; cursor: pointer; font-size: 0.85rem; transition: 0.15s; white-space: nowrap; }
+  .refresh:hover { background: rgba(255,255,255,0.35); transform: translateY(-1px); }
+
+  main { max-width: 1200px; margin: 0 auto; padding: 16px; }
+
+  .warn { background: #fef3c7; border-left: 5px solid #f59e0b; padding: 12px 14px; border-radius: 8px; margin-bottom: 14px; font-size: 0.85rem; color: #78350f; line-height: 1.55; }
+  .warn b { color: #92400e; }
+  .warn code { background: rgba(255,255,255,0.7); padding: 1px 6px; border-radius: 4px; font-family: ui-monospace, monospace; font-size: 0.78rem; }
+
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; background: white; padding: 12px; border-radius: 10px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(15,23,42,0.06); border: 2px solid #e2e8f0; }
+  .toolbar input, .toolbar select { flex: 1 1 200px; min-width: 0; padding: 9px 11px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 0.9rem; background: white; font-family: inherit; color: inherit; }
+  .toolbar input:focus, .toolbar select:focus { border-color: #2563eb; outline: none; box-shadow: 0 0 0 3px rgba(37,99,235,0.15); }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .stat { background: white; padding: 10px 14px; border-radius: 10px; border: 2px solid #e2e8f0; border-top: 3px solid #2563eb; }
+  .stat span { display: block; font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.6px; color: #64748b; font-weight: 800; }
+  .stat strong { display: block; font-size: 1.2rem; font-weight: 900; margin-top: 3px; color: #2563eb; }
+  .stat.green { border-top-color: #16a34a; } .stat.green strong { color: #16a34a; }
+  .stat.red   { border-top-color: #dc2626; } .stat.red strong   { color: #dc2626; }
+  .stat.orange{ border-top-color: #f97316; } .stat.orange strong{ color: #f97316; }
+
+  .bulk { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+  .bulk button { padding: 9px 14px; border: 2px solid transparent; border-radius: 8px; font-weight: 800; font-size: 0.85rem; cursor: pointer; transition: 0.15s; background: #f1f5f9; color: #334155; font-family: inherit; }
+  .bulk button:hover:not(:disabled) { background: #e2e8f0; transform: translateY(-1px); }
+  .bulk button.danger { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
+  .bulk button.danger:hover:not(:disabled) { background: #fecaca; }
+  .bulk button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+  .bulk .spacer { flex: 1; }
+  .bulk .sel-info { font-size: 0.8rem; color: #64748b; font-weight: 700; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+
+  .card { background: white; border-radius: 12px; overflow: hidden; border: 2px solid #e2e8f0; box-shadow: 0 2px 6px rgba(15,23,42,0.06); transition: 0.15s; position: relative; display: flex; flex-direction: column; }
+  .card:hover { box-shadow: 0 6px 16px rgba(37,99,235,0.15); border-color: #93c5fd; transform: translateY(-2px); }
+  .card.selected { border-color: #f97316; box-shadow: 0 0 0 3px rgba(249,115,22,0.28), 0 6px 16px rgba(249,115,22,0.18); background: linear-gradient(135deg, #fff, #fff7ed); }
+
+  .check { position: absolute; top: 8px; left: 8px; width: 26px; height: 26px; z-index: 3; cursor: pointer; accent-color: #f97316; margin: 0; }
+
+  .thumb { position: relative; width: 100%; aspect-ratio: 4/3; background: #f1f5f9; display: flex; align-items: center; justify-content: center; cursor: pointer; overflow: hidden; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .thumb .icon { font-size: 3rem; opacity: 0.55; line-height: 1; }
+  .thumb .badges { position: absolute; top: 6px; right: 6px; display: flex; flex-direction: column; gap: 3px; align-items: flex-end; pointer-events: none; }
+  .thumb .badge { font-size: 0.6rem; font-weight: 900; padding: 2px 7px; border-radius: 99px; background: rgba(15,23,42,0.78); color: white; letter-spacing: 0.3px; }
+  .thumb .badge.pdf { background: #dc2626; }
+  .thumb .badge.img { background: #2563eb; }
+
+  .info { padding: 10px; display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+  .info .creditor { font-weight: 900; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .info .desc { font-size: 0.76rem; color: #64748b; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .info .filename { font-family: ui-monospace, monospace; font-size: 0.68rem; color: #475569; background: #f1f5f9; padding: 3px 6px; border-radius: 5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 2px; }
+  .info .meta-row { display: flex; gap: 8px; flex-wrap: wrap; font-size: 0.72rem; color: #64748b; font-weight: 700; }
+  .info .meta-row span { display: inline-flex; align-items: center; gap: 3px; }
+  .info .actions { display: flex; gap: 5px; margin-top: 6px; }
+  .info .actions button { flex: 1; padding: 6px 8px; font-size: 0.72rem; font-weight: 800; border-radius: 6px; border: 1.5px solid transparent; cursor: pointer; transition: 0.15s; background: #f1f5f9; color: #334155; font-family: inherit; }
+  .info .actions button:hover { background: #e2e8f0; }
+  .info .actions button.danger { background: #fee2e2; color: #b91c1c; }
+  .info .actions button.danger:hover { background: #fecaca; }
+  .info .actions button.primary { background: #2563eb; color: white; flex: 2; }
+  .info .actions button.primary:hover { background: #1d4ed8; }
+
+  .empty { text-align: center; padding: 44px 20px; color: #64748b; font-weight: 600; background: white; border-radius: 12px; border: 2px dashed #e2e8f0; font-size: 0.9rem; }
+
+  .modal { position: fixed; inset: 0; background: rgba(15,23,42,0.85); z-index: 100; display: flex; align-items: center; justify-content: center; padding: 16px; backdrop-filter: blur(2px); }
+  .modal[hidden] { display: none; }
+  .modal-content { background: white; border-radius: 16px; max-width: 820px; width: 100%; max-height: 92vh; overflow: auto; position: relative; padding: 16px; }
+  .modal-content .close { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border-radius: 50%; border: none; background: #f1f5f9; font-size: 1rem; cursor: pointer; z-index: 2; font-weight: 900; }
+  .modal-content .close:hover { background: #e2e8f0; }
+  .modal-content img { max-width: 100%; max-height: 70vh; border-radius: 8px; display: block; margin: 0 auto; }
+  .modal-content embed { width: 100%; height: 70vh; border-radius: 8px; }
+  .modal-info { padding: 10px 0; font-size: 0.85rem; line-height: 1.6; }
+  .modal-info b { font-weight: 900; }
+  .modal-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .modal-actions button { padding: 9px 16px; border-radius: 8px; border: none; font-weight: 800; font-size: 0.85rem; cursor: pointer; font-family: inherit; }
+
+  @media (max-width: 500px) {
+    .grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .info { padding: 8px; }
+    .info .creditor { font-size: 0.82rem; }
+    .info .actions { flex-wrap: wrap; }
+    .info .actions button { flex: 1 1 45%; font-size: 0.68rem; padding: 5px 6px; }
+    main { padding: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="row">
+    <div>
+      <h1>🧾 Gerenciador de Comprovantes</h1>
+      <p>Visualize, ordene e remova comprovantes antigos</p>
+    </div>
+    <button class="refresh" id="refreshBtn" title="Recarregar do localStorage">↻ Atualizar</button>
+  </div>
+</header>
+
+<main>
+  <div class="warn">
+    <b>⚠️ Atenção:</b> Esta ferramenta remove comprovantes do <code>localStorage</code> do navegador.
+    A remoção é <b>permanente</b>. Antes de excluir em lote, use <b>⬇ Baixar selecionados</b> para guardar
+    uma cópia. Se o GitHub estiver configurado no app principal, os arquivos na nuvem <b>não</b> são removidos aqui.
+    Rode esta página no <b>mesmo navegador e mesma origem</b> do app principal (o localStorage é por origem).
+  </div>
+
+  <div class="toolbar">
+    <input type="search" id="search" placeholder="🔍 Buscar por credor, descrição, arquivo...">
+    <select id="sortBy" title="Ordenar por">
+      <option value="date-desc">📅 Data — mais recente</option>
+      <option value="date-asc">📅 Data — mais antiga</option>
+      <option value="size-desc">📦 Tamanho — maior primeiro</option>
+      <option value="size-asc">📦 Tamanho — menor primeiro</option>
+      <option value="name-asc">🔤 Nome — A → Z</option>
+      <option value="name-desc">🔤 Nome — Z → A</option>
+      <option value="creditor-asc">👤 Credor — A → Z</option>
+      <option value="creditor-desc">👤 Credor — Z → A</option>
+      <option value="id-asc">🆔 ID — ascendente</option>
+    </select>
+    <select id="filterType" title="Filtrar por tipo">
+      <option value="all">Todos os tipos</option>
+      <option value="image">🖼️ Somente imagens</option>
+      <option value="pdf">📄 Somente PDFs</option>
+      <option value="other">📎 Outros</option>
+    </select>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="bulk">
+    <button id="selectAll">☑ Selecionar visíveis</button>
+    <button id="selectNone">✕ Limpar seleção</button>
+    <button id="downloadSelected">⬇ Baixar selecionados</button>
+    <button id="deleteSelected" class="danger" disabled>🗑 Excluir selecionados</button>
+    <span class="spacer"></span>
+    <span class="sel-info" id="selInfo"></span>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</main>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-content">
+    <button class="close" id="closeModal">✕</button>
+    <div id="modalBody"></div>
+    <div class="modal-info" id="modalInfo"></div>
+    <div class="modal-actions" id="modalActions"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const PREFIX = 'sistemaPagamentos.comprovante.';
+
+  let items = [];
+  const selected = new Set();
+  let currentSort = 'date-desc';
+  let currentFilter = 'all';
+  let currentSearch = '';
+  let currentView = [];
+
+  // ---------- helpers ----------
+  const fmtSize = (b) => {
+    if (!b) return '0 B';
+    if (b < 1024) return b + ' B';
+    if (b < 1024 * 1024) return (b / 1024).toFixed(1) + ' KB';
+    return (b / 1024 / 1024).toFixed(2) + ' MB';
+  };
+
+  const fmtDate = (iso) => {
+    if (!iso) return '';
+    try {
+      const s = /^\d{4}-\d{2}-\d{2}$/.test(iso) ? iso + 'T00:00:00' : iso;
+      const d = new Date(s);
+      if (isNaN(d.getTime())) return iso;
+      return d.toLocaleDateString('pt-BR');
+    } catch { return iso; }
+  };
+
+  const escapeHtml = (s) => String(s ?? '').replace(/[&<>"']/g, c => (
+    { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]
+  ));
+
+  const guessExt = (mime) => {
+    const map = {
+      'image/webp': '.webp', 'image/jpeg': '.jpg', 'image/jpg': '.jpg',
+      'image/png': '.png', 'image/gif': '.gif', 'image/svg+xml': '.svg',
+      'image/bmp': '.bmp', 'image/heic': '.heic', 'application/pdf': '.pdf'
+    };
+    return map[mime] || (mime ? '.' + (mime.split('/')[1] || 'bin') : '.bin');
+  };
+
+  const parseReceiptValue = (value) => {
+    if (!value || typeof value !== 'string') return null;
+
+    if (value.startsWith('data:')) {
+      const m = value.match(/^data:([^;,]+)?(?:;base64)?,([\s\S]*)$/);
+      if (!m) return { dataUrl: value, mime: 'application/octet-stream', base64: '', size: value.length };
+      const mime = m[1] || 'application/octet-stream';
+      const base64 = m[2] || '';
+      return { dataUrl: value, mime, base64, size: Math.floor(base64.length * 0.75) };
+    }
+
+    // JSON-wrapped { data: "data:..." }
+    if (value.startsWith('{')) {
+      try {
+        const j = JSON.parse(value);
+        if (j && typeof j === 'object' && typeof j.data === 'string') {
+          return parseReceiptValue(j.data);
+        }
+      } catch (e) {}
+    }
+
+    // raw base64 (assume webp as best guess)
+    if (value.length > 200 && /^[A-Za-z0-9+/=\s]+$/.test(value.slice(0, 120))) {
+      const clean = value.replace(/\s+/g, '');
+      return {
+        dataUrl: 'data:image/webp;base64,' + clean,
+        mime: 'image/webp',
+        base64: clean,
+        size: Math.floor(clean.length * 0.75),
+        guessed: true
+      };
+    }
+    return null;
+  };
+
+  // ---------- state cross-reference ----------
+  const getStateKeys = () => {
+    const keys = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k || !k.startsWith('sistemaPagamentos.')) continue;
+      if (k.startsWith(PREFIX)) continue;
+      const v = localStorage.getItem(k);
+      if (!v || v.length < 10) continue;
+      try {
+        const j = JSON.parse(v);
+        if (j && typeof j === 'object') keys.push(k);
+      } catch (e) {}
+    }
+    return keys;
+  };
+
+  const collectIdMatches = (root, targetId) => {
+    const matches = [];
+    const walk = (o, seen = new Set()) => {
+      if (!o || typeof o !== 'object') return;
+      if (seen.has(o)) return;
+      seen.add(o);
+      if (Array.isArray(o)) { o.forEach(v => walk(v, seen)); return; }
+      if (o.id === targetId || o.parcelaId === targetId || o.parcela_id === targetId || o.key === targetId) {
+        matches.push(o);
+      }
+      Object.values(o).forEach(v => walk(v, seen));
+    };
+    walk(root);
+    return matches;
+  };
+
+  const scoreParcelLikeness = (m) => {
+    let s = 0;
+    if (m.vencimento || m.dataVencimento || m.data_vencimento) s += 4;
+    if (m.credor || m.credorNome || m.credor_nome) s += 3;
+    if (m.valor != null) s += 2;
+    if (m.descricao) s += 1;
+    if (m.status) s += 1;
+    return s;
+  };
+
+  const findParcelInState = (id) => {
+    const stateKeys = getStateKeys();
+    for (const k of stateKeys) {
+      try {
+        const data = JSON.parse(localStorage.getItem(k));
+        const matches = collectIdMatches(data, id);
+        if (matches.length === 0) continue;
+        matches.sort((a, b) => scoreParcelLikeness(b) - scoreParcelLikeness(a));
+        return { parcel: matches[0], stateKey: k };
+      } catch (e) {}
+    }
+    return null;
+  };
+
+  const extractMeta = (parcel) => {
+    if (!parcel) return {};
+    const get = (...names) => {
+      for (const n of names) {
+        if (parcel[n] != null && parcel[n] !== '') return parcel[n];
+      }
+      return '';
+    };
+    return {
+      creditor: String(get('credor','credorNome','credor_nome','nomeCredor') || ''),
+      description: String(get('descricao','descrição','titulo','nome','name') || ''),
+      dueDate: String(get('vencimento','dataVencimento','data_vencimento','data') || ''),
+      valor: get('valor','valorParcela','valor_parcela','valorTotal') || '',
+      status: String(get('status','statusPagamento','status_pagamento') || ''),
+      numero: get('numero','num','parcelaNumero','parcela_numero','numeroParcela') ?? null,
+      comprovanteNome: String(get('comprovanteNome','comprovante_nome','nomeComprovante','comprovanteArquivo') || ''),
+      comprovanteTipo: String(get('comprovanteTipo','comprovante_tipo','mimeComprovante') || ''),
+    };
+  };
+
+  const guessFromFilename = (name) => {
+    const out = { date: '', creditor: '' };
+    if (!name) return out;
+    const dm1 = name.match(/(\d{4})-(\d{2})-(\d{2})/);
+    const dm2 = name.match(/(\d{2})[\/-](\d{2})[\/-](\d{4})/);
+    if (dm1) out.date = `${dm1[1]}-${dm1[2]}-${dm1[3]}`;
+    else if (dm2) out.date = `${dm2[3]}-${dm2[2]}-${dm2[1]}`;
+
+    const dateMatch = dm1 || dm2;
+    if (out.date && dateMatch) {
+      const base = name.replace(/\.[^.]+$/, '');
+      const idx = base.indexOf(dateMatch[0]);
+      if (idx > 0) {
+        out.creditor = base.slice(0, idx).replace(/[_-]+$/, '').replace(/[_-]+/g, ' ').trim();
+      }
+    }
+    return out;
+  };
+
+  // ---------- load ----------
+  const loadItems = () => {
+    const list = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (!key || !key.startsWith(PREFIX)) continue;
+      const id = key.slice(PREFIX.length);
+      const value = localStorage.getItem(key);
+      if (!value) continue;
+      const parsed = parseReceiptValue(value);
+      if (!parsed) continue;
+
+      const stateHit = findParcelInState(id);
+      const meta = stateHit ? extractMeta(stateHit.parcel) : {};
+
+      let filename = meta.comprovanteNome || '';
+      if (!filename) {
+        const g = guessFromFilename(id);
+        filename = g.date || g.creditor ? id : (id + guessExt(parsed.mime));
+      }
+      const guess = guessFromFilename(filename);
+      const date = meta.dueDate || guess.date || '';
+      const creditor = meta.creditor || guess.creditor || '';
+      const type = (parsed.mime || '').split('/')[0];
+      const ext = (parsed.mime || '').split('/')[1] || '';
+
+      list.push({
+        key, id, dataUrl: parsed.dataUrl, mime: parsed.mime,
+        size: parsed.size || 0,
+        creditor, description: meta.description || '',
+        date, valor: meta.valor, status: meta.status, numero: meta.numero,
+        filename, ext, type,
+        stateKey: stateHit ? stateHit.stateKey : null,
+        hasMeta: !!stateHit,
+      });
+    }
+    return list;
+  };
+
+  // ---------- filter + sort ----------
+  const applyFilterSort = () => {
+    const q = currentSearch.trim().toLowerCase();
+    let arr = items.slice();
+
+    if (currentFilter === 'image') arr = arr.filter(i => i.type === 'image');
+    else if (currentFilter === 'pdf') arr = arr.filter(i => i.mime === 'application/pdf');
+    else if (currentFilter === 'other') arr = arr.filter(i => i.type !== 'image' && i.mime !== 'application/pdf');
+
+    if (q) {
+      arr = arr.filter(i =>
+        (i.filename + ' ' + i.creditor + ' ' + i.description + ' ' + i.id + ' ' + i.date)
+          .toLowerCase().includes(q)
+      );
+    }
+
+    const cmps = {
+      'date-desc':   (a,b) => (b.date || '').localeCompare(a.date || ''),
+      'date-asc':    (a,b) => (a.date || '').localeCompare(b.date || ''),
+      'size-desc':   (a,b) => b.size - a.size,
+      'size-asc':    (a,b) => a.size - b.size,
+      'name-asc':    (a,b) => (a.filename || a.id).localeCompare(b.filename || b.id, 'pt-BR'),
+      'name-desc':   (a,b) => (b.filename || b.id).localeCompare(a.filename || a.id, 'pt-BR'),
+      'creditor-asc':(a,b) => (a.creditor || '').localeCompare(b.creditor || '', 'pt-BR'),
+      'creditor-desc':(a,b)=> (b.creditor || '').localeCompare(a.creditor || '', 'pt-BR'),
+      'id-asc':      (a,b) => a.id.localeCompare(b.id),
+    };
+    arr.sort(cmps[currentSort] || ((a,b) => 0));
+    currentView = arr;
+  };
+
+  // ---------- render ----------
+  const renderStats = () => {
+    const total = currentView.length;
+    const totalSize = currentView.reduce((s, i) => s + i.size, 0);
+    const images = currentView.filter(i => i.type === 'image').length;
+    const pdfs = currentView.filter(i => i.mime === 'application/pdf').length;
+    const selectedSize = currentView.reduce((s, i) => s + (selected.has(i.key) ? i.size : 0), 0);
+
+    document.getElementById('stats').innerHTML = `
+      <div class="stat"><span>Arquivos</span><strong>${total}</strong></div>
+      <div class="stat green"><span>Espaço total</span><strong>${fmtSize(totalSize)}</strong></div>
+      <div class="stat"><span>Imagens</span><strong>${images}</strong></div>
+      <div class="stat red"><span>PDFs</span><strong>${pdfs}</strong></div>
+    `;
+
+    const del = document.getElementById('deleteSelected');
+    const info = document.getElementById('selInfo');
+    if (selected.size > 0) {
+      del.disabled = false;
+      del.textContent = `🗑 Excluir selecionados (${selected.size})`;
+      info.textContent = `${selected.size} selecionado(s) · ${fmtSize(selectedSize)}`;
+    } else {
+      del.disabled = true;
+      del.textContent = '🗑 Excluir selecionados';
+      info.textContent = '';
+    }
+  };
+
+  const renderGrid = () => {
+    const grid = document.getElementById('grid');
+    if (currentView.length === 0) {
+      const hasAny = items.length > 0;
+      grid.innerHTML = `<div class="empty">${hasAny
+        ? 'Nenhum comprovante corresponde aos filtros atuais.'
+        : 'Nenhum comprovante encontrado no localStorage.<br><br>Abra o app principal neste mesmo navegador/origem pelo menos uma vez e clique em ↻ Atualizar.'
+      }</div>`;
+      renderStats();
+      return;
+    }
+
+    grid.innerHTML = currentView.map(it => {
+      const isSelected = selected.has(it.key);
+      const isImage = it.type === 'image';
+      const isPdf = it.mime === 'application/pdf';
+      const typeLabel = isImage ? (it.ext || 'img').toUpperCase()
+                      : isPdf ? 'PDF'
+                      : (it.ext || '?').toUpperCase();
+      const typeClass = isPdf ? 'pdf' : (isImage ? 'img' : '');
+      const thumbInner = isImage
+        ? `<img loading="lazy" src="${escapeHtml(it.dataUrl)}" alt=""
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+           <div class="icon" style="display:none">🖼️</div>`
+        : `<div class="icon">${isPdf ? '📄' : '📎'}</div>`;
+
+      return `
+        <div class="card ${isSelected ? 'selected' : ''}" data-key="${escapeHtml(it.key)}">
+          <input type="checkbox" class="check" ${isSelected ? 'checked' : ''} data-action="toggle" aria-label="Selecionar">
+          <div class="thumb" data-action="preview">
+            ${thumbInner}
+            <div class="badges">
+              <span class="badge ${typeClass}">${escapeHtml(typeLabel)}</span>
+              <span class="badge">${fmtSize(it.size)}</span>
+            </div>
+          </div>
+          <div class="info">
+            <div class="creditor">${escapeHtml(it.creditor || it.filename || it.id)}</div>
+            ${it.description ? `<div class="desc">${escapeHtml(it.description)}</div>` : ''}
+            <div class="filename" title="${escapeHtml(it.filename)}">${escapeHtml(it.filename)}</div>
+            <div class="meta-row">
+              ${it.date ? `<span>📅 ${fmtDate(it.date)}</span>` : `<span>🆔 ${escapeHtml(it.id).slice(0,16)}</span>`}
+              <span>📦 ${fmtSize(it.size)}</span>
+            </div>
+            <div class="actions">
+              <button data-action="preview" class="primary">👁 Ver</button>
+              <button data-action="download" title="Baixar">⬇</button>
+              <button data-action="delete" class="danger" title="Excluir">🗑</button>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+    renderStats();
+  };
+
+  const render = () => { applyFilterSort(); renderGrid(); };
+
+  // ---------- selection ----------
+  const toggleSelect = (key) => {
+    if (selected.has(key)) selected.delete(key);
+    else selected.add(key);
+    renderGrid();
+  };
+
+  const selectAllVisible = () => {
+    currentView.forEach(it => selected.add(it.key));
+    renderGrid();
+  };
+
+  const clearSelection = () => { selected.clear(); renderGrid(); };
+
+  // ---------- preview ----------
+  const openPreview = (item) => {
+    const modal = document.getElementById('modal');
+    const body = document.getElementById('modalBody');
+    const info = document.getElementById('modalInfo');
+    const actions = document.getElementById('modalActions');
+
+    if (item.type === 'image') {
+      body.innerHTML = `<img src="${escapeHtml(item.dataUrl)}" alt="${escapeHtml(item.filename)}">`;
+    } else if (item.mime === 'application/pdf') {
+      body.innerHTML = `<embed src="${escapeHtml(item.dataUrl)}" type="application/pdf">`;
+    } else {
+      body.innerHTML = `<div class="empty">Pré-visualização não disponível para este tipo (<b>${escapeHtml(item.mime)}</b>).<br>Use ⬇ Baixar.</div>`;
+    }
+
+    info.innerHTML = `
+      <p style="margin:6px 0;word-break:break-word;"><b>${escapeHtml(item.filename)}</b></p>
+      ${item.creditor ? `<div>👤 ${escapeHtml(item.creditor)}</div>` : ''}
+      ${item.description ? `<div>📝 ${escapeHtml(item.description)}</div>` : ''}
+      ${item.date ? `<div>📅 ${fmtDate(item.date)}</div>` : ''}
+      ${item.valor ? `<div>💰 ${escapeHtml(String(item.valor))}</div>` : ''}
+      <div style="color:#64748b;font-size:.78rem;margin-top:4px;">📦 ${fmtSize(item.size)} · ${escapeHtml(item.mime)}</div>
+      <div style="color:#94a3b8;font-size:.7rem;margin-top:4px;font-family:monospace;word-break:break-all;">key: ${escapeHtml(item.key)}</div>
+    `;
+
+    actions.innerHTML = `
+      <button id="mDownload" style="background:#2563eb;color:#fff;">⬇ Baixar</button>
+      <button id="mDelete" style="background:#fee2e2;color:#b91c1c;">🗑 Excluir</button>
+      <button id="mClose" style="background:#f1f5f9;color:#334155;">Fechar</button>
+    `;
+    document.getElementById('mDownload').onclick = () => downloadItem(item);
+    document.getElementById('mDelete').onclick = () => {
+      if (confirm(`Excluir "${item.filename}"?\n\nEsta ação é permanente.`)) {
+        deleteItems([item.key]);
+        modal.hidden = true;
+      }
+    };
+    document.getElementById('mClose').onclick = () => { modal.hidden = true; };
+    modal.hidden = false;
+  };
+
+  // ---------- download ----------
+  const downloadItem = (item) => {
+    const a = document.createElement('a');
+    a.href = item.dataUrl;
+    a.download = item.filename || item.id;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  };
+
+  const downloadSelected = () => {
+    const chosen = items.filter(i => selected.has(i.key));
+    if (chosen.length === 0) return;
+    chosen.forEach((item, idx) => setTimeout(() => downloadItem(item), idx * 300));
+    alert(`${chosen.length} download(s) iniciado(s).`);
+  };
+
+  // ---------- delete ----------
+  const clearMetaInState = (stateKey, id) => {
+    try {
+      const data = JSON.parse(localStorage.getItem(stateKey));
+      let changed = false;
+
+      const walk = (obj, seen = new Set()) => {
+        if (!obj || typeof obj !== 'object') return;
+        if (seen.has(obj)) return;
+        seen.add(obj);
+
+        if (Array.isArray(obj)) { obj.forEach(v => walk(v, seen)); return; }
+
+        const isMatch = obj.id === id || obj.parcelaId === id || obj.parcela_id === id || obj.key === id;
+        if (isMatch) {
+          const nullFields = [
+            'comprovanteNome','comprovante_nome','nomeComprovante','comprovanteArquivo',
+            'comprovanteTipo','comprovante_tipo','mimeComprovante',
+            'comprovante','comprovanteData','comprovanteUrl'
+          ];
+          for (const f of nullFields) {
+            if (f in obj) { obj[f] = null; changed = true; }
+          }
+          const boolFields = ['temComprovante','comprovanteAnexado','hasComprovante'];
+          for (const f of boolFields) {
+            if (f in obj && typeof obj[f] === 'boolean') { obj[f] = false; changed = true; }
+          }
+        }
+        Object.values(obj).forEach(v => walk(v, seen));
+      };
+
+      walk(data);
+      if (changed) localStorage.setItem(stateKey, JSON.stringify(data));
+    } catch (e) {
+      console.warn('Falha ao limpar metadados:', e);
+    }
+  };
+
+  const deleteItems = (keys) => {
+    const toDelete = items.filter(i => keys.includes(i.key));
+    let freed = 0, ok = 0;
+    const allStateKeys = getStateKeys();
+
+    for (const item of toDelete) {
+      try {
+        localStorage.removeItem(item.key);
+        if (item.stateKey) clearMetaInState(item.stateKey, item.id);
+        else allStateKeys.forEach(k => clearMetaInState(k, item.id));
+        freed += item.size;
+        ok++;
+        selected.delete(item.key);
+      } catch (e) {
+        console.error('Erro ao excluir', item.key, e);
+      }
+    }
+
+    items = loadItems();
+    render();
+    if (ok > 0) alert(`✅ ${ok} comprovante(s) excluído(s).\nEspaço liberado: ${fmtSize(freed)}`);
+  };
+
+  const deleteSelected = () => {
+    if (selected.size === 0) return;
+    const chosen = items.filter(i => selected.has(i.key));
+    const total = chosen.reduce((s, i) => s + i.size, 0);
+    const preview = chosen.slice(0, 5).map(i => '· ' + i.filename).join('\n');
+    const more = chosen.length > 5 ? `\n· ... e mais ${chosen.length - 5}` : '';
+
+    const ok = confirm(
+      `⚠️ Excluir ${chosen.length} comprovante(s)?\n\n` +
+      `Espaço liberado: ${fmtSize(total)}\n\n` +
+      `Arquivos:\n${preview}${more}\n\n` +
+      `Esta ação é PERMANENTE.\n` +
+      `Dica: use "⬇ Baixar selecionados" antes para guardar cópia.`
+    );
+    if (ok) deleteItems(chosen.map(i => i.key));
+  };
+
+  // ---------- events ----------
+  document.getElementById('search').addEventListener('input', e => {
+    currentSearch = e.target.value;
+    render();
+  });
+  document.getElementById('sortBy').addEventListener('change', e => {
+    currentSort = e.target.value;
+    render();
+  });
+  document.getElementById('filterType').addEventListener('change', e => {
+    currentFilter = e.target.value;
+    render();
+  });
+  document.getElementById('selectAll').addEventListener('click', selectAllVisible);
+  document.getElementById('selectNone').addEventListener('click', clearSelection);
+  document.getElementById('downloadSelected').addEventListener('click', downloadSelected);
+  document.getElementById('deleteSelected').addEventListener('click', deleteSelected);
+  document.getElementById('refreshBtn').addEventListener('click', () => {
+    items = loadItems();
+    selected.clear();
+    render();
+  });
+  document.getElementById('closeModal').addEventListener('click', () => {
+    document.getElementById('modal').hidden = true;
+  });
+  document.getElementById('modal').addEventListener('click', e => {
+    if (e.target.id === 'modal') e.currentTarget.hidden = true;
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') document.getElementById('modal').hidden = true;
+  });
+
+  document.getElementById('grid').addEventListener('click', e => {
+    const card = e.target.closest('.card');
+    if (!card) return;
+    const key = card.getAttribute('data-key');
+    const actionEl = e.target.closest('[data-action]');
+    const action = actionEl ? actionEl.getAttribute('data-action') : null;
+    const item = items.find(i => i.key === key);
+    if (!item) return;
+
+    if (action === 'toggle') {
+      e.preventDefault();
+      toggleSelect(key);
+    } else if (action === 'preview') {
+      openPreview(item);
+    } else if (action === 'download') {
+      downloadItem(item);
+    } else if (action === 'delete') {
+      if (confirm(`Excluir "${item.filename}"?\n\nEsta ação é permanente.`)) {
+        deleteItems([item.key]);
+      }
+    } else {
+      // clique na área "morta" do cartão → toggle
+      toggleSelect(key);
+    }
+  });
+
+  // ---------- init ----------
+  items = loadItems();
+  render();
+  console.log(`[Gerenciador de Comprovantes] ${items.length} item(s) carregado(s).`);
+})();
+</script>
+</body>
+</html>
