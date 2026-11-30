@@ -1211,7 +1211,7 @@
     "diaEspecifico": "7",
     "continuada": true,
     "ancora": "2026-09-07",
-    "qtdParcelas": 24,
+    "qtdParcelas": 23,
     "primeiroVencimento": "2026-09-07",
     "ultimoVencimento": "2028-08-07",
     "criadoEm": "2026-09-20T10:18:25.066Z",
@@ -1243,18 +1243,8 @@
         }
       },
       {
-        "id": "mu9ny94a1jtevn",
-        "numero": 3,
-        "valor": 100,
-        "vencimento": "2026-11-07",
-        "link": "",
-        "status": "em_atraso",
-        "comprovante": null,
-        "descricaoOverride": "Conta de luz - Déb. Aut. Unid.Cons. 126504001840"
-      },
-      {
         "id": "mu9ny94amgb7fb",
-        "numero": 4,
+        "numero": 3,
         "valor": 210.94,
         "vencimento": "2026-12-07",
         "link": "",
@@ -1264,7 +1254,7 @@
       },
       {
         "id": "mu9ny94a4q63ih",
-        "numero": 5,
+        "numero": 4,
         "valor": 100,
         "vencimento": "2027-01-07",
         "link": "",
@@ -1274,7 +1264,7 @@
       },
       {
         "id": "mu9ny94a1gbvj1",
-        "numero": 6,
+        "numero": 5,
         "valor": 100,
         "vencimento": "2027-02-07",
         "link": "",
@@ -1284,7 +1274,7 @@
       },
       {
         "id": "mu9ny94a1p3x3u",
-        "numero": 7,
+        "numero": 6,
         "valor": 100,
         "vencimento": "2027-03-07",
         "link": "",
@@ -1294,7 +1284,7 @@
       },
       {
         "id": "mu9ny94ay73ygi",
-        "numero": 8,
+        "numero": 7,
         "valor": 100,
         "vencimento": "2027-04-07",
         "link": "",
@@ -1304,7 +1294,7 @@
       },
       {
         "id": "mu9ny94a9sy01c",
-        "numero": 9,
+        "numero": 8,
         "valor": 100,
         "vencimento": "2027-05-07",
         "link": "",
@@ -1314,7 +1304,7 @@
       },
       {
         "id": "mu9ny94aqu4uti",
-        "numero": 10,
+        "numero": 9,
         "valor": 100,
         "vencimento": "2027-06-07",
         "link": "",
@@ -1324,7 +1314,7 @@
       },
       {
         "id": "mu9ny94abnn20q",
-        "numero": 11,
+        "numero": 10,
         "valor": 100,
         "vencimento": "2027-07-07",
         "link": "",
@@ -1334,7 +1324,7 @@
       },
       {
         "id": "mu9ny94ajrklf8",
-        "numero": 12,
+        "numero": 11,
         "valor": 100,
         "vencimento": "2027-08-07",
         "link": "",
@@ -1344,7 +1334,7 @@
       },
       {
         "id": "mu9ny94a4d20ve",
-        "numero": 13,
+        "numero": 12,
         "valor": 100,
         "vencimento": "2027-09-07",
         "link": "",
@@ -1354,7 +1344,7 @@
       },
       {
         "id": "mu9ny94a3hf0vk",
-        "numero": 14,
+        "numero": 13,
         "valor": 100,
         "vencimento": "2027-10-07",
         "link": "",
@@ -1364,7 +1354,7 @@
       },
       {
         "id": "mu9ny94af6a5cq",
-        "numero": 15,
+        "numero": 14,
         "valor": 100,
         "vencimento": "2027-11-07",
         "link": "",
@@ -1374,7 +1364,7 @@
       },
       {
         "id": "mu9ny94akiuxde",
-        "numero": 16,
+        "numero": 15,
         "valor": 100,
         "vencimento": "2027-12-07",
         "link": "",
@@ -1384,7 +1374,7 @@
       },
       {
         "id": "mu9ny94apk1r5d",
-        "numero": 17,
+        "numero": 16,
         "valor": 100,
         "vencimento": "2028-01-07",
         "link": "",
@@ -1394,7 +1384,7 @@
       },
       {
         "id": "mu9ny94atg1f47",
-        "numero": 18,
+        "numero": 17,
         "valor": 100,
         "vencimento": "2028-02-07",
         "link": "",
@@ -1404,7 +1394,7 @@
       },
       {
         "id": "mu9ny94azrvyop",
-        "numero": 19,
+        "numero": 18,
         "valor": 100,
         "vencimento": "2028-03-07",
         "link": "",
@@ -1414,7 +1404,7 @@
       },
       {
         "id": "mu9ny94a12pt8l",
-        "numero": 20,
+        "numero": 19,
         "valor": 100,
         "vencimento": "2028-04-07",
         "link": "",
@@ -1424,7 +1414,7 @@
       },
       {
         "id": "mu9ny94a8z6ej9",
-        "numero": 21,
+        "numero": 20,
         "valor": 100,
         "vencimento": "2028-05-07",
         "link": "",
@@ -1434,7 +1424,7 @@
       },
       {
         "id": "mu9ny94ahq0de4",
-        "numero": 22,
+        "numero": 21,
         "valor": 100,
         "vencimento": "2028-06-07",
         "link": "",
@@ -1444,7 +1434,7 @@
       },
       {
         "id": "mu9ny94akp7ame",
-        "numero": 23,
+        "numero": 22,
         "valor": 100,
         "vencimento": "2028-07-07",
         "link": "",
@@ -1454,7 +1444,7 @@
       },
       {
         "id": "mu9ny94a48vm17",
-        "numero": 24,
+        "numero": 23,
         "valor": 100,
         "vencimento": "2028-08-07",
         "link": "",
