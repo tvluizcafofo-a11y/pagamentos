@@ -1459,7 +1459,7 @@
     "credor": "Unimed",
     "descricao": "Plano de Saúde",
     "valorTotal": 0,
-    "valorParcela": 1704.36,
+    "valorParcela": 1704.44,
     "modo": "continua",
     "periodicidade": "mensal",
     "diaEspecifico": "10",
@@ -1508,7 +1508,7 @@
       {
         "id": "mu9o0xn9la1j68",
         "numero": 4,
-        "valor": 1704.43,
+        "valor": 1704.44,
         "vencimento": "2026-12-10",
         "link": "00020126420014br.gov.bcb.pix0120luizmart33@gmail.com52040000530398654071579.585802BR5921LUIZ_MARTINS_DE_SOUZA6014Belo_Horizonte610930770-41062290525QPJK255367641794306401720630404E2",
         "status": "em_aberto",
@@ -1517,7 +1517,7 @@
       {
         "id": "mu9o0xn9k2hzow",
         "numero": 5,
-        "valor": 1704.36,
+        "valor": 1704.44,
         "vencimento": "2027-01-10",
         "link": "00020126420014br.gov.bcb.pix0120luizmart33@gmail.com52040000530398654071579.585802BR5921LUIZ_MARTINS_DE_SOUZA6014Belo_Horizonte610930770-41062290525QPJK255367641794306401720630404E2",
         "status": "em_aberto",
@@ -1526,7 +1526,7 @@
       {
         "id": "mu9o0xn972478s",
         "numero": 6,
-        "valor": 1704.36,
+        "valor": 1704.44,
         "vencimento": "2027-02-10",
         "link": "00020126420014br.gov.bcb.pix0120luizmart33@gmail.com52040000530398654071579.585802BR5921LUIZ_MARTINS_DE_SOUZA6014Belo_Horizonte610930770-41062290525QPJK255367641794306401720630404E2",
         "status": "em_aberto",
@@ -1535,7 +1535,7 @@
       {
         "id": "mu9o0xn9o1bpsc",
         "numero": 7,
-        "valor": 1704.36,
+        "valor": 1704.44,
         "vencimento": "2027-03-10",
         "link": "00020126420014br.gov.bcb.pix0120luizmart33@gmail.com52040000530398654071579.585802BR5921LUIZ_MARTINS_DE_SOUZA6014Belo_Horizonte610930770-41062290525QPJK255367641794306401720630404E2",
         "status": "em_aberto",
@@ -1544,7 +1544,7 @@
       {
         "id": "mu9o0xn9fz974h",
         "numero": 8,
-        "valor": 1704.36,
+        "valor": 1704.44,
         "vencimento": "2027-04-10",
         "link": "00020126420014br.gov.bcb.pix0120luizmart33@gmail.com52040000530398654071579.585802BR5921LUIZ_MARTINS_DE_SOUZA6014Belo_Horizonte610930770-41062290525QPJK255367641794306401720630404E2",
         "status": "em_aberto",
@@ -1553,7 +1553,7 @@
       {
         "id": "mu9o0xn9g2ffq0",
         "numero": 9,
-        "valor": 1704.36,
+        "valor": 1704.44,
         "vencimento": "2027-05-10",
         "link": "00020126420014br.gov.bcb.pix0120luizmart33@gmail.com52040000530398654071579.585802BR5921LUIZ_MARTINS_DE_SOUZA6014Belo_Horizonte610930770-41062290525QPJK255367641794306401720630404E2",
         "status": "em_aberto",
@@ -1562,7 +1562,7 @@
       {
         "id": "mu9o0xn9caxwc8",
         "numero": 10,
-        "valor": 1704.36,
+        "valor": 1704.44,
         "vencimento": "2027-06-10",
         "link": "00020126420014br.gov.bcb.pix0120luizmart33@gmail.com52040000530398654071579.585802BR5921LUIZ_MARTINS_DE_SOUZA6014Belo_Horizonte610930770-41062290525QPJK255367641794306401720630404E2",
         "status": "em_aberto",
@@ -1571,7 +1571,7 @@
       {
         "id": "mu9o0xn98t9dys",
         "numero": 11,
-        "valor": 1704.36,
+        "valor": 1704.44,
         "vencimento": "2027-07-10",
         "link": "00020126420014br.gov.bcb.pix0120luizmart33@gmail.com52040000530398654071579.585802BR5921LUIZ_MARTINS_DE_SOUZA6014Belo_Horizonte610930770-41062290525QPJK255367641794306401720630404E2",
         "status": "em_aberto",
@@ -1580,7 +1580,7 @@
       {
         "id": "mu9o0xn9iaoz5b",
         "numero": 12,
-        "valor": 1704.36,
+        "valor": 1704.44,
         "vencimento": "2027-08-10",
         "link": "00020126420014br.gov.bcb.pix0120luizmart33@gmail.com52040000530398654071579.585802BR5921LUIZ_MARTINS_DE_SOUZA6014Belo_Horizonte610930770-41062290525QPJK255367641794306401720630404E2",
         "status": "em_aberto",
@@ -1589,7 +1589,7 @@
       {
         "id": "mu9o0xn95rbxdw",
         "numero": 13,
-        "valor": 1704.36,
+        "valor": 1704.44,
         "vencimento": "2027-09-10",
         "link": "00020126420014br.gov.bcb.pix0120luizmart33@gmail.com52040000530398654071579.585802BR5921LUIZ_MARTINS_DE_SOUZA6014Belo_Horizonte610930770-41062290525QPJK255367641794306401720630404E2",
         "status": "em_aberto",
@@ -1598,7 +1598,7 @@
       {
         "id": "mu9o0xn997inte",
         "numero": 14,
-        "valor": 1704.36,
+        "valor": 1704.44,
         "vencimento": "2027-10-10",
         "link": "00020126420014br.gov.bcb.pix0120luizmart33@gmail.com52040000530398654071579.585802BR5921LUIZ_MARTINS_DE_SOUZA6014Belo_Horizonte610930770-41062290525QPJK255367641794306401720630404E2",
         "status": "em_aberto",
@@ -1607,7 +1607,7 @@
       {
         "id": "mu9o0xn9gtur7m",
         "numero": 15,
-        "valor": 1704.36,
+        "valor": 1704.44,
         "vencimento": "2027-11-10",
         "link": "00020126420014br.gov.bcb.pix0120luizmart33@gmail.com52040000530398654071579.585802BR5921LUIZ_MARTINS_DE_SOUZA6014Belo_Horizonte610930770-41062290525QPJK255367641794306401720630404E2",
         "status": "em_aberto",
@@ -1616,7 +1616,7 @@
       {
         "id": "mu9o0xn92x0bmq",
         "numero": 16,
-        "valor": 1704.36,
+        "valor": 1704.44,
         "vencimento": "2027-12-10",
         "link": "00020126420014br.gov.bcb.pix0120luizmart33@gmail.com52040000530398654071579.585802BR5921LUIZ_MARTINS_DE_SOUZA6014Belo_Horizonte610930770-41062290525QPJK255367641794306401720630404E2",
         "status": "em_aberto",
@@ -1625,7 +1625,7 @@
       {
         "id": "mu9o0xn9t647k5",
         "numero": 17,
-        "valor": 1704.36,
+        "valor": 1704.44,
         "vencimento": "2028-01-10",
         "link": "00020126420014br.gov.bcb.pix0120luizmart33@gmail.com52040000530398654071579.585802BR5921LUIZ_MARTINS_DE_SOUZA6014Belo_Horizonte610930770-41062290525QPJK255367641794306401720630404E2",
         "status": "em_aberto",
@@ -1634,7 +1634,7 @@
       {
         "id": "mu9o0xn92edsdz",
         "numero": 18,
-        "valor": 1704.36,
+        "valor": 1704.44,
         "vencimento": "2028-02-10",
         "link": "00020126420014br.gov.bcb.pix0120luizmart33@gmail.com52040000530398654071579.585802BR5921LUIZ_MARTINS_DE_SOUZA6014Belo_Horizonte610930770-41062290525QPJK255367641794306401720630404E2",
         "status": "em_aberto",
@@ -1643,7 +1643,7 @@
       {
         "id": "mu9o0xn9igqys0",
         "numero": 19,
-        "valor": 1704.36,
+        "valor": 1704.44,
         "vencimento": "2028-03-10",
         "link": "00020126420014br.gov.bcb.pix0120luizmart33@gmail.com52040000530398654071579.585802BR5921LUIZ_MARTINS_DE_SOUZA6014Belo_Horizonte610930770-41062290525QPJK255367641794306401720630404E2",
         "status": "em_aberto",
@@ -1652,7 +1652,7 @@
       {
         "id": "mu9o0xn91eolbm",
         "numero": 20,
-        "valor": 1704.36,
+        "valor": 1704.44,
         "vencimento": "2028-04-10",
         "link": "00020126420014br.gov.bcb.pix0120luizmart33@gmail.com52040000530398654071579.585802BR5921LUIZ_MARTINS_DE_SOUZA6014Belo_Horizonte610930770-41062290525QPJK255367641794306401720630404E2",
         "status": "em_aberto",
@@ -1661,7 +1661,7 @@
       {
         "id": "mu9o0xn90jfxo8",
         "numero": 21,
-        "valor": 1704.36,
+        "valor": 1704.44,
         "vencimento": "2028-05-10",
         "link": "00020126420014br.gov.bcb.pix0120luizmart33@gmail.com52040000530398654071579.585802BR5921LUIZ_MARTINS_DE_SOUZA6014Belo_Horizonte610930770-41062290525QPJK255367641794306401720630404E2",
         "status": "em_aberto",
@@ -1670,7 +1670,7 @@
       {
         "id": "mu9o0xn9nyxg20",
         "numero": 22,
-        "valor": 1704.36,
+        "valor": 1704.44,
         "vencimento": "2028-06-10",
         "link": "00020126420014br.gov.bcb.pix0120luizmart33@gmail.com52040000530398654071579.585802BR5921LUIZ_MARTINS_DE_SOUZA6014Belo_Horizonte610930770-41062290525QPJK255367641794306401720630404E2",
         "status": "em_aberto",
@@ -1679,7 +1679,7 @@
       {
         "id": "mu9o0xn9zp28qx",
         "numero": 23,
-        "valor": 1704.36,
+        "valor": 1704.44,
         "vencimento": "2028-07-10",
         "link": "00020126420014br.gov.bcb.pix0120luizmart33@gmail.com52040000530398654071579.585802BR5921LUIZ_MARTINS_DE_SOUZA6014Belo_Horizonte610930770-41062290525QPJK255367641794306401720630404E2",
         "status": "em_aberto",
@@ -1688,7 +1688,7 @@
       {
         "id": "mu9o0xn9v8mi4z",
         "numero": 24,
-        "valor": 1704.36,
+        "valor": 1704.44,
         "vencimento": "2028-08-10",
         "link": "00020126420014br.gov.bcb.pix0120luizmart33@gmail.com52040000530398654071579.585802BR5921LUIZ_MARTINS_DE_SOUZA6014Belo_Horizonte610930770-41062290525QPJK255367641794306401720630404E2",
         "status": "em_aberto",
