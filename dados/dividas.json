@@ -577,7 +577,7 @@
         "valor": 200,
         "vencimento": "2026-12-04",
         "link": "",
-        "status": "em_aberto",
+        "status": "pago",
         "comprovante": null,
         "credorOverride": "Geisa"
       },
