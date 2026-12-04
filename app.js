@@ -75,11 +75,7 @@ function salvarGH(){try{localStorage.setItem(CH_GH,JSON.stringify(ghConfig))}cat
 function ghConfigurado(){return!!(ghConfig.owner&&ghConfig.repo&&ghConfig.token)}
 function setStatusSync(txt,tipo){const el=document.getElementById('statusSync');if(el){el.textContent=txt;el.className='status-sync '+(tipo||'')}}
 
-/* ========== Dialog bonito (substitui TODOS os alert/confirm nativos) ==========
-   - ensureGHDialog() cria o modal automaticamente se ele não existir no HTML.
-   - Assim, nada cai no alert/confirm feio do navegador, mesmo se o HTML
-     estiver desatualizado ou o elemento tiver sido removido.
-============================================================================== */
+/* ========== Dialog bonito ========== */
 function ensureGHDialog(){
   let modal=document.getElementById('modalGHDialog');
   if(modal) return modal;
@@ -686,20 +682,60 @@ formReceita.addEventListener('submit',async e=>{
   if(!infinita&&!dataFim){await ghAlert('Campo obrigatório','Informe a data fim (ou marque receita infinita).','⚠️','aviso');campoDataFim.focus();return}
   if(!infinita&&dataFim<primeiro){await ghAlert('Data inválida','A data fim deve ser posterior ao primeiro vencimento.','⚠️','aviso');campoDataFim.focus();return}
   const base=ajustarDiaBase(primeiro,diaVenc);
+
   if(editandoId){
-    const r=receitas.find(x=>x.id===editandoId);if(!r) return;
-    r.fonte=fonte;r.tipo=tipo;r.diaVencimento=diaVenc;r.infinita=infinita;r.dataFim=dataFim;
+    const r=receitas.find(x=>x.id===editandoId);
+    if(!r) return;
+
+    r.fonte=fonte;
+    r.tipo=tipo;
+    r.diaVencimento=diaVenc;
+    r.infinita=infinita;
+    r.dataFim=dataFim;
+    r.valorBase=valorBase;
+    r.primeiroVencimento=base;
+
+    /* Atualiza o valor de todas as parcelas AINDA EM ABERTO (preserva recebidas) */
+    r.parcelas.forEach(p=>{
+      if(p.status!=='recebido') p.valor=arr2(valorBase);
+    });
+
     if(!infinita){
+      /* Remove parcelas futuras além da nova dataFim (preserva recebidas) */
       r.parcelas=r.parcelas.filter(p=>p.status==='recebido'||p.vencimento<=dataFim);
-      const ult=r.parcelas.filter(p=>p.status==='recebido'||p.vencimento<=dataFim).sort((a,b)=>a.vencimento.localeCompare(b.vencimento)).pop();
+      /* Gera parcelas faltantes até a dataFim */
+      const ult=r.parcelas
+        .filter(p=>p.status==='recebido'||p.vencimento<=dataFim)
+        .sort((a,b)=>a.vencimento.localeCompare(b.vencimento))
+        .pop();
       if(ult&&ult.vencimento<dataFim){
         let cur=somarMeses(ult.vencimento,1),guard=0;
-        while(cur<=dataFim&&guard++<500){r.parcelas.push({id:gid(),vencimento:cur,valor:arr2(r.valorBase),status:'em_aberto'});cur=somarMeses(cur,1)}
+        while(cur<=dataFim&&guard++<500){
+          r.parcelas.push({id:gid(),vencimento:cur,valor:arr2(valorBase),status:'em_aberto'});
+          cur=somarMeses(cur,1);
+        }
+      }
+    } else {
+      /* Se virou infinita, garante o mínimo de parcelas futuras */
+      let futuras=r.parcelas.filter(p=>p.vencimento>=hojeIso()).length,guard=0;
+      while(futuras<PARCELAS_MIN_FUTURAS&&guard++<200){
+        const ultima=r.parcelas[r.parcelas.length-1];
+        const baseUlt=ultima?ultima.vencimento:base;
+        const prox=somarMeses(baseUlt,1);
+        r.parcelas.push({id:gid(),vencimento:prox,valor:arr2(valorBase),status:'em_aberto'});
+        futuras++;
       }
     }
+
     r.parcelas.sort((a,b)=>a.vencimento.localeCompare(b.vencimento));
-    salvar();voltarTela();return;
+    salvar();
+
+    await ghAlert('Receita atualizada',`<b>${esc(r.fonte)}</b> foi salva com o novo valor de <b>${fmtBRL(valorBase)}</b>.`,'✅','sucesso');
+
+    voltarTela();
+    return;
   }
+
   const nova={id:gid(),fonte,tipo,valorBase,primeiroVencimento:base,diaVencimento:diaVenc,infinita,dataFim:infinita?null:dataFim,criadoEm:new Date().toISOString(),parcelas:[]};
   if(infinita){
     let cur=base;
