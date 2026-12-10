@@ -1511,8 +1511,15 @@
         "valor": 1704.44,
         "vencimento": "2026-12-10",
         "link": "00020101021126420014br.gov.bcb.pix0120Luizmart33@gmail.com52040000530398654071704.445802BR5921LUIZ MARTINS DE SOUZA6014BELO HORIZONTE62070503***630453AF",
-        "status": "em_aberto",
-        "comprovante": null
+        "status": "pago",
+        "comprovante": {
+          "id": "mxhgd0h29emfp1",
+          "nome": "Comprovante_10-12-2026_080629.png.webp",
+          "nomeArquivo": "Unimed_2026-12-10.webp",
+          "tipo": "image/webp",
+          "ext": "webp",
+          "enviado": true
+        }
       },
       {
         "id": "mu9o0xn9k2hzow",
