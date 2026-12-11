@@ -587,8 +587,15 @@
         "valor": 200,
         "vencimento": "2026-12-11",
         "link": "",
-        "status": "em_aberto",
-        "comprovante": null,
+        "status": "pago",
+        "comprovante": {
+          "id": "mxiyr39k2xk7u8",
+          "nome": "comprovante-transferencia.webp",
+          "nomeArquivo": "Geisa_2026-12-11.webp",
+          "tipo": "image/webp",
+          "ext": "webp",
+          "enviado": true
+        },
         "credorOverride": "Geisa",
         "descricaoOverride": "Semanada Geisa - descontar R$ 61 + R$ 50"
       },
