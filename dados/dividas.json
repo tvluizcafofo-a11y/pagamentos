@@ -2303,8 +2303,15 @@
         "valor": 3271.52,
         "vencimento": "2026-12-15",
         "link": "",
-        "status": "em_aberto",
-        "comprovante": null
+        "status": "pago",
+        "comprovante": {
+          "id": "mxooh7w82ucubb",
+          "nome": "Comprovante_15-12-2026_092803.png.webp",
+          "nomeArquivo": "Banco_XP_2026-12-15.webp",
+          "tipo": "image/webp",
+          "ext": "webp",
+          "enviado": true
+        }
       },
       {
         "id": "mu9ocgvjzgs0mu",
