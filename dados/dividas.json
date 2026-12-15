@@ -77,7 +77,14 @@
         "vencimento": "2026-12-15",
         "link": "https://cobranca-siatu.pbh.gov.br/cobranca/guia?idGuia=BC091AB0EFE08AF0145E08C81C7D5EC5",
         "status": "em_aberto",
-        "comprovante": null
+        "comprovante": {
+          "id": "mxooe87yzi2x1i",
+          "nome": "Comprovante_15-12-2026_092547.png.png",
+          "nomeArquivo": "Prefeitura_de_BH_2026-12-15.png",
+          "tipo": "image/png",
+          "ext": "png",
+          "enviado": true
+        }
       }
     ],
     "periodicidade": "mensal",
