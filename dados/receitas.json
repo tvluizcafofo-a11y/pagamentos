@@ -888,5 +888,43 @@
         "status": "recebido"
       }
     ]
+  },
+  {
+    "id": "mxp0etgvapn31u",
+    "fonte": "XP - Dividendos",
+    "tipo": "outro",
+    "valorBase": 127.16,
+    "primeiroVencimento": "2026-12-15",
+    "diaVencimento": "",
+    "infinita": false,
+    "dataFim": "2026-12-15",
+    "criadoEm": "2026-12-15T18:02:52.975Z",
+    "parcelas": [
+      {
+        "id": "mxp0etgwk4d1wz",
+        "vencimento": "2026-12-15",
+        "valor": 127.16,
+        "status": "recebido"
+      }
+    ]
+  },
+  {
+    "id": "mxp0g9ysn7rpz1",
+    "fonte": "Edgard",
+    "tipo": "outro",
+    "valorBase": 100,
+    "primeiroVencimento": "2026-12-20",
+    "diaVencimento": "",
+    "infinita": false,
+    "dataFim": "2026-12-20",
+    "criadoEm": "2026-12-15T18:04:01.012Z",
+    "parcelas": [
+      {
+        "id": "mxp0g9yskatsvv",
+        "vencimento": "2026-12-20",
+        "valor": 100,
+        "status": "em_aberto"
+      }
+    ]
   }
 ]
