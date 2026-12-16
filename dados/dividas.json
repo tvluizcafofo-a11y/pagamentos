@@ -2560,8 +2560,15 @@
         "valor": 150,
         "vencimento": "2026-12-16",
         "link": "31988991709",
-        "status": "em_aberto",
-        "comprovante": null
+        "status": "pago",
+        "comprovante": {
+          "id": "mxpzbxrmn3h60y",
+          "nome": "Comprovante_16-12-2026_071942.png.webp",
+          "nomeArquivo": "Juninho_Carranca_-_Felipe_2026-12-16.webp",
+          "tipo": "image/webp",
+          "ext": "webp",
+          "enviado": true
+        }
       },
       {
         "id": "mu9ofypsu0bk6j",
