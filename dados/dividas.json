@@ -612,7 +612,7 @@
         "valor": 200,
         "vencimento": "2026-12-18",
         "link": "",
-        "status": "em_aberto",
+        "status": "pago",
         "comprovante": null,
         "credorOverride": "Geisa",
         "descricaoOverride": "Semanada Geisa - abater 50,00"
