@@ -926,5 +926,24 @@
         "status": "recebido"
       }
     ]
+  },
+  {
+    "id": "mxrsxp83wit9t6",
+    "fonte": "Bruno",
+    "tipo": "outro",
+    "valorBase": 200,
+    "primeiroVencimento": "2026-12-24",
+    "diaVencimento": "",
+    "infinita": false,
+    "dataFim": "2026-12-24",
+    "criadoEm": "2026-12-17T16:56:55.539Z",
+    "parcelas": [
+      {
+        "id": "mxrsxp831a496r",
+        "vencimento": "2026-12-24",
+        "valor": 200,
+        "status": "em_aberto"
+      }
+    ]
   }
 ]
