@@ -3766,8 +3766,15 @@
         "valor": 355.5,
         "vencimento": "2026-12-18",
         "link": "",
-        "status": "em_aberto",
-        "comprovante": null
+        "status": "pago",
+        "comprovante": {
+          "id": "mxt2ucrlyfd1ai",
+          "nome": "comprobante.pdf",
+          "nomeArquivo": "Dominio_Administracao_2026-12-18.pdf",
+          "tipo": "application/pdf",
+          "ext": "pdf",
+          "enviado": true
+        }
       },
       {
         "id": "mwmhl3dgu57k7f",
