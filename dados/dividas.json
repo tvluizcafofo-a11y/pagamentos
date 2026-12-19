@@ -441,9 +441,9 @@
     "diaEspecifico": "5",
     "continuada": true,
     "ancora": "2026-09-25",
-    "qtdParcelas": 24,
+    "qtdParcelas": 25,
     "primeiroVencimento": "2026-09-25",
-    "ultimoVencimento": "2027-03-05",
+    "ultimoVencimento": "2027-03-12",
     "criadoEm": "2026-09-19T17:11:26.661Z",
     "aberto": false,
     "parcelas": [
@@ -728,6 +728,15 @@
         "status": "em_aberto",
         "comprovante": null,
         "credorOverride": "Geisa"
+      },
+      {
+        "id": "mxubvirh50rifc",
+        "numero": 25,
+        "valor": 200,
+        "vencimento": "2027-03-12",
+        "link": "",
+        "status": "em_aberto",
+        "comprovante": null
       }
     ]
   },
