@@ -2932,8 +2932,15 @@
         "valor": 275,
         "vencimento": "2026-12-20",
         "link": "",
-        "status": "em_aberto",
-        "comprovante": null
+        "status": "pago",
+        "comprovante": {
+          "id": "mxvsb0oxh5dhc5",
+          "nome": "Comprovante_20-12-2026_084931.png.webp",
+          "nomeArquivo": "Dominio_Administracao_2026-12-20.webp",
+          "tipo": "image/webp",
+          "ext": "webp",
+          "enviado": true
+        }
       },
       {
         "id": "mvfr8t8nm2tcvr",
