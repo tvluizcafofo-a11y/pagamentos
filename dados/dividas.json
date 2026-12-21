@@ -4145,5 +4145,33 @@
         "comprovante": null
       }
     ]
+  },
+  {
+    "id": "mxx8jw3n8iyzuz",
+    "credor": "Lelei",
+    "descricao": "Oculos",
+    "valorTotal": 0,
+    "valorParcela": 150,
+    "modo": "parcelas",
+    "periodicidade": "mensal",
+    "diaEspecifico": "",
+    "continuada": false,
+    "ancora": "2026-12-21",
+    "qtdParcelas": 1,
+    "primeiroVencimento": "2026-12-21",
+    "ultimoVencimento": "2026-12-21",
+    "criadoEm": "2026-12-21T12:12:56.003Z",
+    "aberto": false,
+    "parcelas": [
+      {
+        "id": "mxx8jw3n2lnhtl",
+        "numero": 1,
+        "valor": 150,
+        "vencimento": "2026-12-21",
+        "link": "",
+        "status": "em_aberto",
+        "comprovante": null
+      }
+    ]
   }
 ]
