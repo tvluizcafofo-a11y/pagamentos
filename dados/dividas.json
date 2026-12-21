@@ -2055,7 +2055,7 @@
         "id": "mu9o5xg1oozx6a",
         "numero": 4,
         "valor": 150,
-        "vencimento": "2026-12-20",
+        "vencimento": "2026-12-25",
         "link": "",
         "status": "em_atraso",
         "comprovante": null
@@ -4169,7 +4169,7 @@
         "valor": 150,
         "vencimento": "2026-12-21",
         "link": "",
-        "status": "em_aberto",
+        "status": "pago",
         "comprovante": null
       }
     ]
