@@ -441,9 +441,9 @@
     "diaEspecifico": "5",
     "continuada": true,
     "ancora": "2026-09-25",
-    "qtdParcelas": 25,
+    "qtdParcelas": 26,
     "primeiroVencimento": "2026-09-25",
-    "ultimoVencimento": "2027-03-12",
+    "ultimoVencimento": "2027-03-19",
     "criadoEm": "2026-09-19T17:11:26.661Z",
     "aberto": false,
     "parcelas": [
@@ -737,6 +737,15 @@
         "link": "",
         "status": "em_aberto",
         "comprovante": null
+      },
+      {
+        "id": "my4nf13rlvqu5n",
+        "numero": 26,
+        "valor": 200,
+        "vencimento": "2027-03-19",
+        "link": "",
+        "status": "em_aberto",
+        "comprovante": null
       }
     ]
   },
@@ -790,7 +799,7 @@
         "valor": 119.9,
         "vencimento": "2026-12-25",
         "link": "",
-        "status": "em_aberto",
+        "status": "em_atraso",
         "comprovante": null
       },
       {
@@ -2057,7 +2066,7 @@
         "valor": 150,
         "vencimento": "2026-12-25",
         "link": "",
-        "status": "em_aberto",
+        "status": "em_atraso",
         "comprovante": null
       },
       {
