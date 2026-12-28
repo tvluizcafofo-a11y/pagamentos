@@ -796,10 +796,10 @@
       {
         "id": "mu9nnscuptqxue",
         "numero": 4,
-        "valor": 119.9,
+        "valor": 109.89,
         "vencimento": "2026-12-25",
         "link": "",
-        "status": "em_atraso",
+        "status": "pago",
         "comprovante": null
       },
       {
