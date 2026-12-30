@@ -313,8 +313,15 @@
         "valor": 340,
         "vencimento": "2026-12-30",
         "link": "",
-        "status": "em_aberto",
-        "comprovante": null
+        "status": "pago",
+        "comprovante": {
+          "id": "mya3b5py7hk0pw",
+          "nome": "Comprovante_20261230T090610737755.webp",
+          "nomeArquivo": "Prefeitura_de_BH_2026-12-30.webp",
+          "tipo": "image/webp",
+          "ext": "webp",
+          "enviado": true
+        }
       },
       {
         "id": "mu8j480rt6c2gy",
