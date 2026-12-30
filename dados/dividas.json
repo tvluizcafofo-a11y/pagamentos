@@ -4021,7 +4021,7 @@
         "valor": 554.18,
         "vencimento": "2026-12-30",
         "link": "https://cobranca-siatu.pbh.gov.br/cobranca/guia?idGuia=450A5B931643B0CD90E744EC9D499B04",
-        "status": "em_aberto",
+        "status": "pago",
         "comprovante": {
           "id": "mya3pqjzeg3r2j",
           "nome": "Comprovante_30-12-2026_091717.png.png",
