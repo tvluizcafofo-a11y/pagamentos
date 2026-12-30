@@ -4018,11 +4018,18 @@
       {
         "id": "mwxfza0iiq9mn5",
         "numero": 2,
-        "valor": 555.38,
+        "valor": 554.18,
         "vencimento": "2026-12-30",
         "link": "https://cobranca-siatu.pbh.gov.br/cobranca/guia?idGuia=450A5B931643B0CD90E744EC9D499B04",
         "status": "em_aberto",
-        "comprovante": null,
+        "comprovante": {
+          "id": "mya3pqjzeg3r2j",
+          "nome": "Comprovante_30-12-2026_091717.png.png",
+          "nomeArquivo": "Prefeitura_de_BH_2026-12-30_1.png",
+          "tipo": "image/png",
+          "ext": "png",
+          "enviado": true
+        },
         "descricaoOverride": "IPTU 2026 CISPLATINA - IC - 257045 022 0010"
       }
     ]
