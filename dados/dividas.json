@@ -4074,8 +4074,15 @@
         "valor": 108.29,
         "vencimento": "2026-12-30",
         "link": "",
-        "status": "em_aberto",
-        "comprovante": null
+        "status": "pago",
+        "comprovante": {
+          "id": "mya4019pp4h1u5",
+          "nome": "Comprovante_30-12-2026_092548.png.webp",
+          "nomeArquivo": "Copasa_2026-12-30.webp",
+          "tipo": "image/webp",
+          "ext": "webp",
+          "enviado": true
+        }
       },
       {
         "id": "mx3mep3l3qn7lj",
