@@ -4234,7 +4234,7 @@
         "valor": 470,
         "vencimento": "2026-12-31",
         "link": "",
-        "status": "em_aberto",
+        "status": "pago",
         "comprovante": null
       }
     ]
