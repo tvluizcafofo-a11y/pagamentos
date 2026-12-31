@@ -4235,14 +4235,7 @@
         "vencimento": "2026-12-31",
         "link": "https://portalsped.fazenda.mg.gov.br/portalnfce/sistema/qrcode.xhtml;jsessionid=ku3NDCZ21jjfz8-A6M6NcTbP9A93BvblCJTpqFUmwylQIJpazvT8!283394740",
         "status": "pago",
-        "comprovante": {
-          "id": "mybqjzmde8ai7k",
-          "nome": "Comprovante_31-12-2026_124520.png.webp",
-          "nomeArquivo": "Loja_Eletrica_2026-12-31.webp",
-          "tipo": "image/webp",
-          "ext": "webp",
-          "enviado": true
-        }
+        "comprovante": null
       }
     ]
   },
