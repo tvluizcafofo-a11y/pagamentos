@@ -4263,7 +4263,14 @@
         "vencimento": "2026-12-30",
         "link": "",
         "status": "pago",
-        "comprovante": null
+        "comprovante": {
+          "id": "mybqgf68c98mvn",
+          "nome": "Comprovante_31-12-2026_124210.png",
+          "nomeArquivo": "Secretaria_da_Receita_Federal_2026-12-30.png",
+          "tipo": "image/png",
+          "ext": "png",
+          "enviado": true
+        }
       }
     ]
   }
