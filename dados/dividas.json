@@ -4235,7 +4235,14 @@
         "vencimento": "2026-12-31",
         "link": "https://portalsped.fazenda.mg.gov.br/portalnfce/sistema/qrcode.xhtml;jsessionid=ku3NDCZ21jjfz8-A6M6NcTbP9A93BvblCJTpqFUmwylQIJpazvT8!283394740",
         "status": "pago",
-        "comprovante": null
+        "comprovante": {
+          "id": "mybu0muaqea8ix",
+          "nome": "Secretaria de Estado de Fazenda de Minas Gerais - SEF_MG.PDF",
+          "nomeArquivo": "Loja_Eletrica_2026-12-31.pdf",
+          "tipo": "application/pdf",
+          "ext": "pdf",
+          "enviado": true
+        }
       }
     ]
   },
