@@ -4210,5 +4210,33 @@
         "comprovante": null
       }
     ]
+  },
+  {
+    "id": "mybprf9qp3knlb",
+    "credor": "Loja Eletrica",
+    "descricao": "Compra material sala/quarto",
+    "valorTotal": 0,
+    "valorParcela": 470,
+    "modo": "parcelas",
+    "periodicidade": "mensal",
+    "diaEspecifico": "",
+    "continuada": false,
+    "ancora": "2026-12-31",
+    "qtdParcelas": 1,
+    "primeiroVencimento": "2026-12-31",
+    "ultimoVencimento": "2026-12-31",
+    "criadoEm": "2026-12-31T15:23:27.374Z",
+    "aberto": false,
+    "parcelas": [
+      {
+        "id": "mybprf9qncirqb",
+        "numero": 1,
+        "valor": 470,
+        "vencimento": "2026-12-31",
+        "link": "",
+        "status": "em_aberto",
+        "comprovante": null
+      }
+    ]
   }
 ]
