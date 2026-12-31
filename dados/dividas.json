@@ -4238,5 +4238,33 @@
         "comprovante": null
       }
     ]
+  },
+  {
+    "id": "mybqe4w422fiff",
+    "credor": "Secretaria da Receita Federal",
+    "descricao": "DARF",
+    "valorTotal": 0,
+    "valorParcela": 150.82,
+    "modo": "parcelas",
+    "periodicidade": "mensal",
+    "diaEspecifico": "",
+    "continuada": false,
+    "ancora": "2026-12-30",
+    "qtdParcelas": 1,
+    "primeiroVencimento": "2026-12-30",
+    "ultimoVencimento": "2026-12-30",
+    "criadoEm": "2026-12-31T15:41:07.012Z",
+    "aberto": false,
+    "parcelas": [
+      {
+        "id": "mybqe4w4jrbgli",
+        "numero": 1,
+        "valor": 150.82,
+        "vencimento": "2026-12-30",
+        "link": "",
+        "status": "em_aberto",
+        "comprovante": null
+      }
+    ]
   }
 ]
