@@ -4324,5 +4324,33 @@
         "comprovante": null
       }
     ]
+  },
+  {
+    "id": "myd5q6cduxxadg",
+    "credor": "Cond. Ed. Ilha Bela",
+    "descricao": "Condominio apto. vazio",
+    "valorTotal": 620,
+    "valorParcela": 620,
+    "modo": "parcelas",
+    "periodicidade": "mensal",
+    "diaEspecifico": "",
+    "continuada": false,
+    "ancora": "2027-01-05",
+    "qtdParcelas": 1,
+    "primeiroVencimento": "2027-01-05",
+    "ultimoVencimento": "2027-01-05",
+    "criadoEm": "2027-01-01T15:38:09.182Z",
+    "aberto": false,
+    "parcelas": [
+      {
+        "id": "myd5q6cd8l84bb",
+        "numero": 1,
+        "valor": 620,
+        "vencimento": "2027-01-05",
+        "link": "",
+        "status": "em_aberto",
+        "comprovante": null
+      }
+    ]
   }
 ]
