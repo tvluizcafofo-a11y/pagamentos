@@ -4280,5 +4280,42 @@
         }
       }
     ]
+  },
+  {
+    "id": "myd43yj0qzuteu",
+    "credor": "Claudimar Eletricista",
+    "descricao": "Conserto quarto sala Cisplatina",
+    "valorTotal": 1800,
+    "valorParcela": 900,
+    "modo": "parcelas",
+    "periodicidade": "semanal",
+    "diaEspecifico": "",
+    "continuada": false,
+    "ancora": "2026-12-31",
+    "qtdParcelas": 2,
+    "primeiroVencimento": "2026-12-31",
+    "ultimoVencimento": "2027-01-07",
+    "criadoEm": "2027-01-01T14:52:53.004Z",
+    "aberto": false,
+    "parcelas": [
+      {
+        "id": "myd43yj0wofzst",
+        "numero": 1,
+        "valor": 900,
+        "vencimento": "2026-12-31",
+        "link": "",
+        "status": "em_aberto",
+        "comprovante": null
+      },
+      {
+        "id": "myd43yj0ktyo6s",
+        "numero": 2,
+        "valor": 900,
+        "vencimento": "2027-01-07",
+        "link": "",
+        "status": "em_aberto",
+        "comprovante": null
+      }
+    ]
   }
 ]
