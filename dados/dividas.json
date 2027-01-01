@@ -4304,8 +4304,15 @@
         "valor": 900,
         "vencimento": "2026-12-31",
         "link": "",
-        "status": "em_aberto",
-        "comprovante": null
+        "status": "pago",
+        "comprovante": {
+          "id": "myd4co28xtp4fo",
+          "nome": "Comprovante_01-01-2027_115452.png.webp",
+          "nomeArquivo": "Claudimar_Eletricista_2026-12-31.webp",
+          "tipo": "image/webp",
+          "ext": "webp",
+          "enviado": true
+        }
       },
       {
         "id": "myd43yj0ktyo6s",
