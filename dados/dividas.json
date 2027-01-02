@@ -448,9 +448,9 @@
     "diaEspecifico": "5",
     "continuada": true,
     "ancora": "2026-09-25",
-    "qtdParcelas": 26,
+    "qtdParcelas": 27,
     "primeiroVencimento": "2026-09-25",
-    "ultimoVencimento": "2027-03-19",
+    "ultimoVencimento": "2027-03-26",
     "criadoEm": "2026-09-19T17:11:26.661Z",
     "aberto": false,
     "parcelas": [
@@ -640,7 +640,7 @@
         "valor": 200,
         "vencimento": "2027-01-01",
         "link": "",
-        "status": "em_aberto",
+        "status": "em_atraso",
         "comprovante": null,
         "credorOverride": "Geisa"
       },
@@ -750,6 +750,15 @@
         "numero": 26,
         "valor": 200,
         "vencimento": "2027-03-19",
+        "link": "",
+        "status": "em_aberto",
+        "comprovante": null
+      },
+      {
+        "id": "myejrwy1krh99d",
+        "numero": 27,
+        "valor": 200,
+        "vencimento": "2027-03-26",
         "link": "",
         "status": "em_aberto",
         "comprovante": null
