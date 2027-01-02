@@ -640,7 +640,7 @@
         "valor": 200,
         "vencimento": "2027-01-01",
         "link": "",
-        "status": "em_atraso",
+        "status": "pago",
         "comprovante": null,
         "credorOverride": "Geisa"
       },
