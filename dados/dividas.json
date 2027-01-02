@@ -2089,8 +2089,15 @@
         "valor": 136.24,
         "vencimento": "2027-01-04",
         "link": "",
-        "status": "em_aberto",
-        "comprovante": null
+        "status": "pago",
+        "comprovante": {
+          "id": "myepp0xhcwso5a",
+          "nome": "Comprovante_02-01-2027_144400.png.webp",
+          "nomeArquivo": "Origo_2027-01-04.webp",
+          "tipo": "image/webp",
+          "ext": "webp",
+          "enviado": true
+        }
       },
       {
         "id": "mu9o5xg10qqbdm",
